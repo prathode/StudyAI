@@ -1,0 +1,208 @@
+/* PDF Styling for StudyAI */
+
+@page {
+    size: A4;
+    margin: 1in;
+}
+
+body {
+    font-family: 'DejaVu Sans', Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: #2c3e50;
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+    page-break-after: avoid;
+}
+
+h1 {
+    font-size: 24pt;
+    border-bottom: 2px solid #2c3e50;
+    padding-bottom: 0.3em;
+    page-break-before: always;
+}
+
+h2 {
+    font-size: 18pt;
+    border-bottom: 1px solid #bdc3c7;
+    padding-bottom: 0.2em;
+}
+
+h3 {
+    font-size: 14pt;
+    color: #34495e;
+}
+
+p {
+    margin-bottom: 1em;
+    orphans: 3;
+    widows: 3;
+}
+
+ul, ol {
+    padding-left: 2em;
+    margin-bottom: 1em;
+}
+
+li {
+    margin-bottom: 0.5em;
+}
+
+code {
+    background-color: #f4f4f4;
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-family: 'Courier New', 'Monaco', monospace;
+    font-size: 0.9em;
+    color: #c7254e;
+}
+
+pre {
+    background-color: #f4f4f4;
+    padding: 12px;
+    border-radius: 5px;
+    overflow-x: auto;
+    border-left: 4px solid #3498db;
+    page-break-inside: avoid;
+}
+
+pre code {
+    background: none;
+    padding: 0;
+    color: inherit;
+}
+
+blockquote {
+    border-left: 4px solid #3498db;
+    padding-left: 1em;
+    margin-left: 0;
+    color: #555;
+    font-style: italic;
+    background-color: #f9f9f9;
+    padding: 10px 15px;
+    border-radius: 0 5px 5px 0;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 1em 0;
+    page-break-inside: avoid;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+a {
+    color: #3498db;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 2em 0;
+}
+
+.toc {
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 2em;
+    border: 1px solid #e7e7e7;
+}
+
+.toc ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.toc li {
+    padding: 5px 0;
+}
+
+.footer {
+    text-align: center;
+    color: #777;
+    font-size: 0.9em;
+    margin-top: 2em;
+    border-top: 1px solid #ddd;
+    padding-top: 1em;
+}
+
+/* Quick revision section */
+.revision-point {
+    background-color: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 10px 15px;
+    margin: 10px 0;
+    border-radius: 0 5px 5px 0;
+}
+
+.priority-high {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+.priority-medium {
+    color: #f39c12;
+    font-weight: bold;
+}
+
+.priority-low {
+    color: #27ae60;
+    font-weight: bold;
+}
+
+/* Exam questions */
+.exam-question {
+    background-color: #e8f4f8;
+    border-left: 4px solid #3498db;
+    padding: 12px 15px;
+    margin: 15px 0;
+    border-radius: 0 5px 5px 0;
+}
+
+.exam-answer {
+    background-color: #f9f9f9;
+    border-left: 4px solid #2ecc71;
+    padding: 10px 15px;
+    margin: 8px 0 8px 20px;
+}
+
+/* Avoid page breaks in important sections */
+h1, h2, h3, .exam-question, .revision-point {
+    page-break-after: avoid;
+}
+
+/* Page numbers (will be added by weasyprint) */
+@page {
+    @bottom-center {
+        content: counter(page);
+        font-size: 10pt;
+        color: #777;
+    }
+}

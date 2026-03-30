@@ -1,0 +1,155 @@
+# StudyAI Default Configuration
+# Copy this file to config/local.yaml to override settings
+
+# Application settings
+app:
+  name: "StudyAI"
+  version: "1.0.0"
+  debug: false
+
+# Provider configurations
+providers:
+  openai:
+    enabled: true
+    api_key: null  # Set via OPENAI_API_KEY env var
+    base_url: null
+    models:
+      - name: "gpt-4o"
+        type: "heavy"
+        tasks: ["extraction", "final_aggregation", "pattern_analysis"]
+        max_tpm: 100000
+        max_rpm: 1000
+        pricing:
+          input: 0.005
+          output: 0.015
+      - name: "gpt-4o-mini"
+        type: "light"
+        tasks: ["explanation", "exam_generation", "importance_ranking"]
+        max_tpm: 100000
+        max_rpm: 1000
+        pricing:
+          input: 0.00015
+          output: 0.0006
+
+  google:
+    enabled: true
+    api_key: null  # Set via GOOGLE_API_KEY env var
+    base_url: null
+    models:
+      - name: "gemini-2.5-pro-preview-03-25"
+        type: "heavy"
+        tasks: ["extraction", "final_aggregation", "pattern_analysis"]
+        max_tpm: 100000
+        max_rpm: 1000
+        pricing:
+          input: 0.00125
+          output: 0.005
+      - name: "gemini-2.0-flash-lite"
+        type: "light"
+        tasks: ["explanation", "exam_generation", "importance_ranking"]
+        max_tpm: 100000
+        max_rpm: 1000
+        pricing:
+          input: 0.000075
+          output: 0.0003
+
+  anthropic:
+    enabled: true
+    api_key: null  # Set via ANTHROPIC_API_KEY env var
+    base_url: null
+    models:
+      - name: "claude-3-5-sonnet-20241022"
+        type: "heavy"
+        tasks: ["extraction", "final_aggregation", "pattern_analysis"]
+        max_tpm: 100000
+        max_rpm: 1000
+        pricing:
+          input: 0.003
+          output: 0.015
+      - name: "claude-3-5-haiku-20241022"
+        type: "light"
+        tasks: ["explanation", "exam_generation", "importance_ranking"]
+        max_tpm: 100000
+        max_rpm: 1000
+        pricing:
+          input: 0.0008
+          output: 0.004
+
+  openrouter:
+    enabled: false
+    api_key: null  # Set via OPENROUTER_API_KEY env var
+    base_url: "https://openrouter.ai/api/v1"
+    models: []
+
+  deepseek:
+    enabled: false
+    api_key: null  # Set via DEEPSEEK_API_KEY env var
+    base_url: null
+    models: []
+
+  qwen:
+    enabled: false
+    api_key: null  # Set via QWEN_API_KEY env var
+    base_url: null
+    models: []
+
+# Routing strategy
+routing:
+  strategy: "smart"  # smart, cost_optimized, speed_optimized
+  fallback_enabled: true
+  max_retries: 3
+  retry_delay: 1.0
+  circuit_breaker:
+    enabled: true
+    failure_threshold: 5
+    recovery_timeout: 60
+
+# Processing configuration
+processing:
+  lecture_parallelism: 2
+  agent_parallelism: false
+  batch_size: 10
+  timeout: 300
+  cache_ttl: 3600
+
+# Input/Output configuration
+io:
+  input_path: "dataset.json"
+  output_dir: "output"
+  temp_dir: "temp"
+  save_intermediate: true
+  formats: ["markdown", "pdf", "json"]
+
+# PDF generation
+pdf:
+  engine: "weasyprint"
+  page_size: "A4"
+  margin: "1in"
+  font: "DejaVu Sans"
+  include_toc: true
+  stylesheet: "styles/pdf.css"
+
+# Logging configuration
+logging:
+  level: "INFO"
+  format: "json"
+  file: "logs/studyai.log"
+  max_size_mb: 100
+  backup_count: 5
+  console: true
+
+# Monitoring configuration
+monitoring:
+  enabled: true
+  metrics_file: "metrics.jsonl"
+  track_token_usage: true
+  track_costs: true
+  track_latency: true
+
+# Cache configuration
+cache:
+  enabled: true
+  type: "file"  # redis, file, memory
+  redis_url: "redis://localhost:6379/0"
+  file_cache_dir: "cache"
+  default_ttl: 3600

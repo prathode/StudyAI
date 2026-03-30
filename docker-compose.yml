@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  studyai:
+    build: .
+    container_name: studyai
+    volumes:
+      - ./data:/data
+      - ./output:/output
+      - ./config:/app/config:ro
+      - ./logs:/app/logs
+      - ./cache:/app/cache
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
+      - QWEN_API_KEY=${QWEN_API_KEY}
+      - REDIS_URL=redis://redis:6379/0
+      - STUDYAI__IO__OUTPUT_DIR=/output
+      - STUDYAI__CACHE__TYPE=redis
+      - STUDYAI__CACHE__REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - redis
+    command: ["studyai", "process", "--input", "/data/dataset.json", "--output", "/output"]
+    networks:
+      - studyai-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: studyai-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    command: redis-server --appendonly yes
+    networks:
+      - studyai-network
+
+volumes:
+  redis-data:
+
+networks:
+  studyai-network:
+    driver: bridge

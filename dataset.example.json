@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Introduction to Machine Learning",
+    "lecture_num": 1,
+    "slides_path": "slides/lecture1.pdf",
+    "transcript": "Today we're going to talk about machine learning. Machine learning is a subset of artificial intelligence that enables systems to learn and improve from experience without being explicitly programmed. There are three main types of machine learning: supervised learning, unsupervised learning, and reinforcement learning. Supervised learning uses labeled data to train models. Common algorithms include linear regression, decision trees, and neural networks. Unsupervised learning finds patterns in unlabeled data. Examples include clustering and dimensionality reduction. Reinforcement learning learns through trial and error with rewards. Key concepts include features, labels, training, testing, overfitting, and underfitting. The bias-variance tradeoff is fundamental: high bias leads to underfitting, high variance leads to overfitting. Cross-validation helps assess model performance. Common metrics include accuracy, precision, recall, F1-score, and ROC-AUC."
+  },
+  {
+    "title": "Neural Networks and Deep Learning",
+    "lecture_num": 2,
+    "slides_paths": ["slides/lecture2a.pdf", "slides/lecture2b.pdf"],
+    "transcript_text": "Neural networks are inspired by biological neurons. A neural network consists of layers: input layer, hidden layers, and output layer. Each neuron has weights, bias, and an activation function. Common activation functions: ReLU, sigmoid, tanh. The forward pass computes outputs. Backpropagation computes gradients. Gradient descent updates weights. Deep learning uses many hidden layers. Convolutional Neural Networks (CNNs) are great for images. Recurrent Neural Networks (RNNs) handle sequences. LSTMs and GRUs solve vanishing gradient problem. Transformers are state-of-the-art for NLP. Attention mechanism is key. Training requires large datasets and significant compute power. Regularization techniques: dropout, batch normalization, L1/L2 regularization. Optimization algorithms: SGD, Adam, RMSprop. Learning rate scheduling improves convergence."
+  },
+  {
+    "title": "Natural Language Processing",
+    "lecture_num": 3,
+    "transcript": "NLP enables computers to understand and generate human language. Key tasks: text classification, named entity recognition, machine translation, summarization, question answering. Traditional approaches: bag-of-words, TF-IDF, word embeddings like Word2Vec and GloVe. Modern approaches use transformers: BERT, GPT, T5. BERT is bidirectional, GPT is autoregressive. Pretraining on large corpora, then fine-tuning on specific tasks. Tokenization is crucial: subword tokenization (BPE, WordPiece). Attention mechanism allows modeling long-range dependencies. Transformer architecture: encoder-decoder with multi-head attention. Positional encodings add sequence position information. Layer normalization and residual connections stabilize training. Evaluation metrics: BLEU for translation, ROUGE for summarization, GLUE/SuperGLUE benchmarks. Challenges: ambiguity, context, world knowledge, reasoning."
+  }
+]
